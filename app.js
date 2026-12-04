@@ -42,7 +42,31 @@ function showStep(n){
 function bindMulti(id,list,max=8){document.querySelectorAll(`#${id} .choice`).forEach(btn=>btn.addEventListener("click",()=>{const val=btn.dataset.value;const arr=list===interests?interests:strengths; if(arr.includes(val)){arr.splice(arr.indexOf(val),1);btn.classList.remove("selected");}else{if(arr.length>=max){toast(`Choose up to ${max} options.`);return;}arr.push(val);btn.classList.add("selected");}if(list===interests)$("selectionCount").textContent=`${interests.length} / ${max} selected`;}));}
 bindMulti("interestChoices",interests,4);bindMulti("strengthChoices",strengths,5);
 document.querySelectorAll("#goalChoices .direction").forEach(b=>b.onclick=()=>{document.querySelectorAll("#goalChoices .direction").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");goal=b.dataset.value;});
-$("nextBtn").onclick=()=>{if(currentStep===0){if(!$("studentName").value.trim()||!$("age").value||!$("education").value){toast("Please complete the three fields first.");return;}}if(currentStep===1&&!interests.length){toast("Choose at least one interest.");return;}if(currentStep<3)showStep(currentStep+1);else generateRoadmap();};
+$("nextBtn").addEventListener("click", function(e) {
+  e.preventDefault();
+
+  if (currentStep === 0) {
+    if (
+      !$("studentName").value.trim() ||
+      !$("age").value ||
+      !$("education").value
+    ) {
+      toast("Please complete the three fields first.");
+      return;
+    }
+  }
+
+  if (currentStep === 1 && interests.length === 0) {
+    toast("Choose at least one interest.");
+    return;
+  }
+
+  if (currentStep < 3) {
+    showStep(currentStep + 1);
+  } else {
+    generateRoadmap();
+  }
+});
 $("backBtn").onclick=()=>{if(currentStep>0)showStep(currentStep-1);};
 const catalog={
  technology:[["Software developer","Build websites, apps and tools that solve real problems.","Coding · logic · teamwork","⌘"],["Cybersecurity analyst","Help protect digital systems and information.","Networks · security · careful thinking","◈"],["Data analyst","Find patterns in information and explain what they mean.","Maths · data · communication","▥"]],
