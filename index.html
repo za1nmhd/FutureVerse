@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>FutureVerse — Discover What’s Next</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div><div class="grid-bg"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span> FUTURE<span>VERSE</span></a>
+  <nav><a href="#discover">Discover</a><a href="#how">How it works</a><a href="#feedback">Feedback</a></nav>
+  <div class="account"><span id="userLabel">Guest mode</span><button class="outline-btn" id="loginBtn">Sign in</button><button class="outline-btn hidden" id="logoutBtn">Sign out</button></div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> YOUR FUTURE, REIMAGINED</div>
+    <h1>Your next chapter<br>starts <span class="gradient-text">with you.</span></h1>
+    <p class="hero-sub">Turn your interests into direction. Explore careers, build skills and create a roadmap that moves at your pace.</p>
+    <div class="hero-actions"><a class="primary-btn" href="#discover">Build my roadmap <span>↗</span></a><a class="text-link" href="#how">Explore the experience <span>↓</span></a></div>
+    <div class="trust-row"><div class="avatars"><i>✦</i><i>◎</i><i>⌘</i></div><span>A clearer path begins with one small step.</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="core-card"><div class="core-top"><span>FUTURE SIGNAL</span><span class="live-dot">● LIVE</span></div><div class="core-symbol">✧</div><h3>Potential detected.</h3><p>Your interests are the starting point. Your choices shape the journey.</p><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="float-tag tag-one">✦ <span>Curiosity</span></div><div class="float-tag tag-two">↗ <span>Growth mode</span></div>
+  </div>
+</section>
+<section class="stats-strip"><div><strong>01</strong><span>Discover your interests</span></div><div><strong>02</strong><span>Explore your possibilities</span></div><div><strong>03</strong><span>Build your action plan</span></div></section>
+<section class="section discover-section" id="discover">
+  <div class="section-heading"><div><div class="eyebrow">THE DISCOVERY ENGINE</div><h2>Let’s map your <span class="gradient-text">possibilities.</span></h2></div><p>A few thoughtful answers help FutureVerse suggest directions worth exploring. There are no wrong answers.</p></div>
+  <div class="wizard-shell">
+    <div class="wizard-side"><div class="step-label">YOUR JOURNEY</div><div class="step-list" id="stepList"><div class="step active"><b>01</b><span>About you</span></div><div class="step"><b>02</b><span>Interests</span></div><div class="step"><b>03</b><span>Your strengths</span></div><div class="step"><b>04</b><span>Your direction</span></div></div><div class="side-note"><span>✧</span><p>Your roadmap is a guide, not a fixed prediction. You can change direction anytime.</p></div></div>
+    <div class="wizard-main">
+      <div class="progress-head"><span id="progressText">STEP 1 OF 4</span><span id="progressPct">25%</span></div><div class="progress-track"><i id="progressBar"></i></div>
+      <form id="careerForm">
+        <div class="form-step active" data-step="0"><div class="form-kicker">FIRST, THE BASICS</div><h3>Tell us a little <span class="gradient-text">about you.</span></h3><p class="muted">This helps us make your roadmap relevant to your current stage.</p>
+          <label>Your first name<input id="studentName" placeholder="e.g. Alex" maxlength="35" required></label>
+          <div class="two-col"><label>Age range<select id="age"><option value="">Choose age range</option><option>Under 14</option><option>14–16</option><option>17–19</option><option>20–24</option><option>25+</option></select></label><label>Current education<select id="education"><option value="">Choose your level</option><option>Middle school</option><option>Class 9–10</option><option>Class 11–12</option><option>College / University</option><option>Working / Other</option></select></label></div>
+        </div>
+        <div class="form-step" data-step="1"><div class="form-kicker">FOLLOW YOUR CURIOSITY</div><h3>What makes you <span class="gradient-text">curious?</span></h3><p class="muted">Choose up to four areas you genuinely enjoy. Pick what interests you, not what others expect.</p>
+          <div class="choice-grid" id="interestChoices">
+            <button type="button" class="choice" data-value="technology">⌘ <span>Technology & coding</span></button><button type="button" class="choice" data-value="science">⚛ <span>Science & discovery</span></button><button type="button" class="choice" data-value="business">↗ <span>Business & leadership</span></button><button type="button" class="choice" data-value="creative">✳ <span>Art & creativity</span></button><button type="button" class="choice" data-value="health">♡ <span>Health & wellbeing</span></button><button type="button" class="choice" data-value="people">◎ <span>People & society</span></button><button type="button" class="choice" data-value="engineering">⌁ <span>Engineering & making</span></button><button type="button" class="choice" data-value="environment">❋ <span>Nature & environment</span></button>
+          </div><div class="selection-count" id="selectionCount">0 / 4 selected</div>
+        </div>
+        <div class="form-step" data-step="2"><div class="form-kicker">YOUR NATURAL STRENGTHS</div><h3>What do you enjoy <span class="gradient-text">doing?</span></h3><p class="muted">Select strengths you recognise in yourself. These can grow with practice.</p>
+          <div class="choice-grid strengths" id="strengthChoices"><button type="button" class="choice" data-value="problem-solving">◈ <span>Solving problems</span></button><button type="button" class="choice" data-value="communication">☏ <span>Communicating</span></button><button type="button" class="choice" data-value="building">⌘ <span>Building things</span></button><button type="button" class="choice" data-value="design">✳ <span>Designing ideas</span></button><button type="button" class="choice" data-value="research">⌕ <span>Researching</span></button><button type="button" class="choice" data-value="organising">▦ <span>Organising</span></button><button type="button" class="choice" data-value="helping">♡ <span>Helping others</span></button><button type="button" class="choice" data-value="learning">✧ <span>Learning independently</span></button></div>
+        </div>
+        <div class="form-step" data-step="3"><div class="form-kicker">A DIRECTION, NOT A DESTINATION</div><h3>What would you like your <span class="gradient-text">future to feel like?</span></h3><p class="muted">Choose a priority that matters most to you right now.</p>
+          <div class="direction-list" id="goalChoices"><button type="button" class="direction selected" data-value="impact"><span>♡</span><div><b>Make a positive impact</b><small>Help people or improve the world.</small></div><i>✓</i></button><button type="button" class="direction" data-value="innovation"><span>✧</span><div><b>Create something new</b><small>Invent, build or explore new ideas.</small></div><i>✓</i></button><button type="button" class="direction" data-value="independence"><span>↗</span><div><b>Build independence</b><small>Grow skills and create opportunities.</small></div><i>✓</i></button><button type="button" class="direction" data-value="mastery"><span>◎</span><div><b>Become an expert</b><small>Go deep in a subject you love.</small></div><i>✓</i></button></div>
+        </div>
+        <div class="wizard-buttons"><button type="button" class="back-btn" id="backBtn" disabled>← Back</button><button type="button" class="primary-btn" id="nextBtn">Continue <span>→</span></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="results-section hidden" id="results"><div class="results-top"><div><div class="eyebrow">YOUR PERSONAL ROADMAP</div><h2 id="resultTitle">Your possibilities, <span class="gradient-text">in focus.</span></h2><p class="muted" id="resultIntro"></p></div><button class="outline-btn" id="restartBtn">↻ Start again</button></div><div class="result-grid"><div class="result-main"><div class="panel"><div class="panel-label">CAREER DIRECTIONS TO EXPLORE</div><div id="careerCards" class="career-cards"></div></div><div class="panel"><div class="panel-label">YOUR ROADMAP</div><div id="roadmap" class="roadmap"></div></div></div><aside class="result-aside"><div class="panel fit-panel"><div class="panel-label">YOUR PROFILE SNAPSHOT</div><div class="profile-orb">✧</div><h3 id="profileName">Explorer</h3><p id="profileSummary"></p><div id="profileTags" class="tag-wrap"></div></div><div class="panel"><div class="panel-label">NEXT SMALL STEP</div><h3>Start with curiosity.</h3><p class="muted">Choose one skill from your roadmap and spend 20 minutes exploring it this week.</p><button class="primary-btn full" id="printBtn">Save roadmap / Print ↗</button></div></aside></div></section>
+<section class="section coach-section" id="coach"><div class="coach-copy"><div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div><h2>Meet your <span class="gradient-text">Study Companion.</span></h2><p>A built-in learning assistant for brainstorming, study planning and practice. It runs on FutureVerse’s own curated response engine in this starter version — no ChatGPT connection or external AI API.</p><ul><li>✦ Make a simple study plan</li><li>✦ Practise with quick questions</li><li>✦ Break a difficult topic into steps</li></ul></div><div class="chat-card"><div class="chat-head"><div class="bot-avatar">✧</div><div><b>Verse Coach</b><small><i></i> Built-in learning assistant</small></div><span class="chat-menu">•••</span></div><div class="chat-body" id="chatBody"><div class="bubble bot">Hi! I’m Verse Coach. Tell me what you’re learning, or ask me to make a study plan. ✨</div><div class="quick-prompts"><button>Make a study plan</button><button>Explain a topic</button><button>Quiz me</button></div></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Ask your learning companion..." autocomplete="off"><button aria-label="Send">↑</button></form><div class="chat-disclaimer">Starter version · responses come from built-in learning rules and templates.</div></div></section>
+<section class="section feedback-section" id="feedback"><div class="feedback-banner"><div><div class="eyebrow">WE’RE BUILDING THIS TOGETHER</div><h2>Have an idea? <span class="gradient-text">Send it our way.</span></h2><p>Share feedback, report an issue or suggest a feature. Your message goes to the FutureVerse team.</p></div><form id="feedbackForm" class="feedback-form"><label>Your name<input id="feedbackName" required placeholder="Your name"></label><label>Your email<input id="feedbackEmail" type="email" required placeholder="you@example.com"></label><label>Message<textarea id="feedbackMessage" required rows="4" placeholder="Tell us what you think..."></textarea></label><button class="primary-btn full">Send feedback <span>↗</span></button><div id="feedbackStatus" class="form-status" aria-live="polite">Messages are sent through the secure backend when configured.</div></form></div></section>
+<section class="section how-section" id="how"><div class="eyebrow">A SIMPLE PROCESS</div><h2>Big futures. <span class="gradient-text">Small steps.</span></h2><div class="how-grid"><article><span>01 / DISCOVER</span><h3>Know what moves you.</h3><p>Explore interests, strengths and the kind of impact you want to make.</p></article><article><span>02 / EXPLORE</span><h3>See what’s possible.</h3><p>Review career families and learn what different paths can involve.</p></article><article><span>03 / TAKE ACTION</span><h3>Build momentum.</h3><p>Turn ideas into practical learning goals you can revisit and adapt.</p></article></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✦</span> FUTURE<span>VERSE</span></a><span>Explore boldly. Learn continuously. Build your future.</span><span>© 2026 FutureVerse</span></footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>
