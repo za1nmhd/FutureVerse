@@ -3,11 +3,15 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const FIREBASE_CONFIG = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyB_x7jKUON7490bwuC6q1UnH83zslbBzFg",
+  authDomain: "futureverse-8b81f.firebaseapp.com",
+  projectId: "futureverse-8b81f",
+  storageBucket: "futureverse-8b81f.firebasestorage.app",
+  messagingSenderId: "880143653390",
+  appId: "1:880143653390:web:03fd5673244dbb4d75fa5f",
+  measurementId: "G-MND1CWCQKT"
 };
+
 const BACKEND_URL = ""; // Set to your deployed backend URL, e.g. https://your-api.example.com
 const $ = id => document.getElementById(id);
 let currentStep=0, interests=[], strengths=[], goal="impact", auth=null;
