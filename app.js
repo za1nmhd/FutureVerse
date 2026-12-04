@@ -26,7 +26,10 @@ try {
       if(user && user.email){$("feedbackEmail").value=user.email;if(user.displayName)$("feedbackName").value=user.displayName;}
     });
   }
-} catch(e){console.warn("Firebase setup needed:",e);}
+ } catch(e){
+  console.error("Firebase setup error:",e);
+  toast("Firebase error: " + e.message);
+}
 
 $("loginBtn").onclick=async()=>{if(!auth){toast("Add your Firebase project settings to enable Google sign-in.");return;}try{await signInWithPopup(auth,new GoogleAuthProvider());toast("Signed in successfully.");}catch(e){toast(e.message||"Sign-in could not be completed.");}};
 $("logoutBtn").onclick=async()=>{if(auth)await signOut(auth);};
